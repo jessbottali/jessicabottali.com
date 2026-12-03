@@ -217,6 +217,7 @@ html.is-home-intro .Site-footer { opacity: 0; visibility: hidden; }
   background: linear-gradient(to top, #fff 0%, rgb(255 255 255 / 96%) 28%, rgb(255 255 255 / 65%) 62%, rgb(255 255 255 / 0%) 100%);
 }
 .Home--card-preview .Work-item--hero .Work-media { --card-gradient-height: max(23.3333%, 106.6667px); }
+.Home--card-preview .Work-card[href="/projects/shopify-product-links/"] .Work-surface::before { display: none; }
 .Home--card-preview .Work-item:not(.Work-item--hero) .Work-surface::before { display: none; }
 .Home--card-preview .Work-item:not(.Work-item--hero) .Work-surface::after {
   content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
