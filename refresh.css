@@ -478,6 +478,16 @@ html.is-home-intro .Site-footer { opacity: 0; visibility: hidden; }
 .Case-prose { max-width: 620px; }
 .Case-prose p { font-size: 16px; line-height: 1.75; letter-spacing: -.015em; margin: 0 0 20px; }
 .Case-prose p:last-child { margin-bottom: 0; }
+/* Full-width artwork, then a heading and two top-aligned narrative columns. */
+.Case-section--copy-columns { display: block; }
+[aria-labelledby="links-decisions"].Case-section--copy-columns { padding-top: 8px; padding-bottom: 84px; }
+.Case-section--copy-columns > .Case-section-heading { margin-bottom: 24px; }
+.Case-section--copy-columns > .Case-prose { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: clamp(32px, 5vw, 80px); max-width: none; }
+.Case-section--copy-columns > .Case-prose > p { margin: 0; }
+@media (max-width: 760px) {
+  .Case-section--copy-columns > .Case-prose { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  [aria-labelledby="links-decisions"].Case-section--copy-columns { padding-top: 8px; padding-bottom: 64px; }
+}
 .Case-outcome { max-width: var(--case-content-max); padding-top: 38px; padding-bottom: 48px; }
 .Case-outcome h2 { max-width: 750px; }
 .Case-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; border-top: 1px solid var(--rule); margin-top: 32px; padding-top: 28px; }

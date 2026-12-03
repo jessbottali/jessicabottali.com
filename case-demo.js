@@ -2,7 +2,8 @@
 // this controller only gates playback, never changes source timing or geometry.
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  document.querySelectorAll('[data-case-demo]').forEach(demo => {
+  document.querySelectorAll('[data-case-demo], [data-loop-demo]').forEach(demo => {
+    const looping = demo.hasAttribute('data-loop-demo');
     const screen = demo.querySelector('.Case-demo-screen');
     const video = demo.querySelector('video');
     const poster = demo.querySelector('[data-demo-poster]');
@@ -18,9 +19,11 @@
     let wasEligible = false;
     let frame = 0;
     video.muted = true;
-    video.loop = false;
+    video.loop = looping;
     function ready() {
-      if (!visible || !media || !hero) return false;
+      if (!visible) return false;
+      if (!hero) return true;
+      if (!media) return false;
       const bleed = media.style.getPropertyValue('--hero-bleed');
       if (!reduced.matches && (!bleed || parseFloat(bleed) > .001)) return false;
       const rail = hero.getBoundingClientRect();
@@ -36,7 +39,7 @@
       if (failed) return;
       button.disabled = !ready();
       button.textContent = !ready() ? 'Scroll to play' : completed ? 'Replay demo' : video.paused ? 'Play demo' : 'Pause demo';
-      button.setAttribute('aria-label', button.textContent + ': original Envoy Rules demo');
+      button.setAttribute('aria-label', button.textContent + ': ' + poster.alt);
     }
     function sync() {
       const eligible = ready();
@@ -94,7 +97,7 @@
     if ('ResizeObserver' in window) {
       const observer = new ResizeObserver(schedule);
       observer.observe(screen);
-      observer.observe(hero);
+      if (hero) observer.observe(hero);
     }
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule, { passive: true });
